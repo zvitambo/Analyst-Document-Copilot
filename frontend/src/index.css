@@ -2,6 +2,8 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Debug banner removed */
+
 :root {
   --text: #6b6375;
   --text-h: #08060d;

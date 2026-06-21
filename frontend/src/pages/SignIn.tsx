@@ -1,6 +1,10 @@
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import supabase from '@/lib/supabase'
+import Button from '@/components/ui/button'
+import Input from '@/components/ui/input'
+import Label from '@/components/ui/label'
+import Card from '@/components/ui/card'
 
 export default function SignIn() {
   const [email, setEmail] = useState('')
@@ -20,27 +24,31 @@ export default function SignIn() {
   }
 
   return (
-    <main className="p-8">
-      <h1 className="text-2xl mb-4">Sign in</h1>
-      <form onSubmit={handleSubmit} className="space-y-3 max-w-md">
-        <label className="block">
-          <span className="text-sm">Email</span>
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-            className="mt-1 block w-full rounded border px-3 py-2"
-          />
-        </label>
-        <div>
-          <button className="px-4 py-2 bg-indigo-600 text-white rounded">Send magic link</button>
-        </div>
-      </form>
-      {status && <p className="mt-4">{status}</p>}
-      <p className="mt-6">
-        <button onClick={() => navigate('/signup')} className="text-indigo-600">Create account</button>
-      </p>
+    <main className="flex min-h-[60vh] items-start justify-center py-12 px-4">
+      <Card>
+        <h1 className="text-3xl font-medium mb-2 text-center">Sign in</h1>
+        <p className="text-sm text-center text-gray-400 mb-6">Sign in with a magic link via email</p>
+
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <Label>Email</Label>
+            <Input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+              placeholder="you@example.com"
+            />
+          </div>
+
+          <div className="flex items-center justify-center gap-3">
+            <Button type="submit">Send magic link</Button>
+            <button type="button" onClick={() => navigate('/signup')} className="text-sm text-indigo-600">Create account</button>
+          </div>
+        </form>
+
+        {status && <p className="mt-4 text-center text-sm text-gray-300">{status}</p>}
+      </Card>
     </main>
   )
 }
